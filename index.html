@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Motivational Message App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    body {
+      font-family: Cambria, serif;
+      background-color: linen;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      margin-top: 25px;
+      font-size: 2em;
+      color: #333;
+    }
+
+    /* Main Box */
+    .container {
+      margin: 20px auto;
+      padding: 20px;
+      width: 80%;
+      max-width: 600px;
+      border: 2px solid #4682b4;
+      border-radius: 12px;
+      background-color: #fdfdfd;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    /* Button */
+    button {
+      font-size: 1em;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background-color: #4682b4;
+      color: white;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+    button:active {
+      background-color: #315f7d;
+    }
+
+    /* Quote & Author */
+    #msg {
+      font-size: 1.4em;   /* increased from 1.2em */
+      font-style: italic;
+      color: #444;
+      margin-bottom: 10px;
+    }
+    #aut {
+      font-weight: bold;
+      color: #2c3e50;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Motivational Message App</h1>
+
+  <div class="container">
+    <button onclick="gm()">Get Message</button>
+    <p id="msg">Click the button to get a motivational quote</p>
+    <p id="aut"></p>
+  </div>
+
+<script>
+  function gm() {
+    let msg = document.getElementById("msg");
+    let aut = document.getElementById("aut");
+
+    let url = "https://quotes-api-self.vercel.app/quote";
+
+    fetch(url)
+      .then(res => res.json())
+      .then(data => {
+        msg.innerHTML = "“" + data.quote + "”";
+        aut.innerHTML = "- " + data.author;
+      })
+      .catch(err => {
+        msg.innerHTML = "Could not load a quote 😢";
+        aut.innerHTML = "";
+      });
+  }
+</script>
+</body>
+</html>
